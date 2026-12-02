@@ -7,7 +7,7 @@
 
 ## สารบัญ
 - [คำนำและสารบัญ](00-preface-and-toc.md)
-- [กัณฑ์ที่ ๑: เหตุผลของการกำหนดลมหายใจ](02-hetphon-kan-kamnot-lom-haichai.md)
+- [กัณฑ์ที่ ๑: เหตุผลของการกำหนดลมหายใจ](luangpu-sim-phutthacharowat-1/02-hetphon-kan-kamnot-lom-haichai.md)
 - [กัณฑ์ที่ ๒: กายคตาสติกรรมฐาน](03-kayakatasati.md)
 - [กัณฑ์ที่ ๓: ชีวิตของเราหมดไปตามวัน คืน เดือน ปี](04-Chevit.md)
 
