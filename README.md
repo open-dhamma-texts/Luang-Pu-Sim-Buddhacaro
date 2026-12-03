@@ -6,6 +6,22 @@
 
 ## รายชื่อหนังสือในคลัง
 
+<link href="./pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="./pagefind/pagefind-ui.js"></script>
+<div id="search"></div>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: "#search",
+      showSubResults: true,
+      translations: {
+        placeholder: "ค้นหาคำในคัมภีร์นี้...",
+        zero_results: "ไม่พบคำว่า [SEARCH_TERM] ในเล่มนี้"
+      }
+    });
+  });
+</script>
+
 1. **[พุทธาจาโรวาท (๑)](./luangpu-sim-phutthacharowat-1/)**
    * **รายละเอียด:** พระธรรมเทศนาของหลวงปู่สิม พุทฺธาจาโร (ฉบับพิมพ์เผยแพร่เป็นธรรมทาน)
    * **สถานะ:** จัดทำตัวบทครบถ้วนแล้ว
