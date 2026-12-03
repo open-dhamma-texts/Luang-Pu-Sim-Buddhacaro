@@ -29,21 +29,28 @@ jobs:
           gem install github-pages
           jekyll build --destination _site
 
-      - name: Wrap HTML for Pagefind
+      - name: Build Search Index Safely
         run: |
           python3 -c '
-          import glob, os
-          for path in glob.glob("_site/**/*.html", recursive=True):
+          import glob, os, shutil, re
+          os.makedirs("/tmp/search_src", exist_ok=True)
+          for path in glob.glob("**/*.md", recursive=True):
+              if path.startswith("_site") or ".github" in path:
+                  continue
               with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                  content = f.read()
-              if "<html" not in content.lower():
-                  wrapped = f"<!DOCTYPE html><html lang=\"th\"><head><meta charset=\"utf-8\"><title>{os.path.basename(path)}</title></head><body>{content}</body></html>"
-                  with open(path, "w", encoding="utf-8") as f:
-                      f.write(wrapped)
+                  text = f.read()
+              text = re.sub(r"^---.*?---\s*", "", text, flags=re.DOTALL)
+              title_match = re.search(r"^#\s+(.+)$", text, flags=re.MULTILINE)
+              title = title_match.group(1) if title_match else os.path.basename(path)
+              out_rel = re.sub(r"README\.md$", "index.html", path, flags=re.IGNORECASE)
+              out_rel = re.sub(r"\.md$", ".html", out_rel, flags=re.IGNORECASE)
+              out_path = os.path.join("/tmp/search_src", out_rel)
+              os.makedirs(os.path.dirname(out_path), exist_ok=True)
+              html = f"<!DOCTYPE html><html lang=\"th\"><head><meta charset=\"utf-8\"><title>{title}</title></head><body><h1>{title}</h1><p>{text}</p></body></html>"
+              with open(out_path, "w", encoding="utf-8") as f:
+                  f.write(html)
           '
-
-      - name: Run Pagefind
-        run: npx -y pagefind --site _site
+          npx -y pagefind --site /tmp/search_src --output-path _site/pagefind
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
