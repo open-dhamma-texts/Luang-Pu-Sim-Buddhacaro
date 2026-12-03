@@ -21,3 +21,5 @@
 
 ## ดาวน์โหลดฉบับอีบุ๊ก (EPUB)
 - [ดาวน์โหลดไฟล์พุทฺธาจาโรวาท (๑) (.epub)](https://raw.githubusercontent.com/open-dhamma-texts/Luang-Pu-Sim-Buddhacaro/main/luangpu-sim-phutthacharowat-1/phutthacharowat-1.epub)
+
+[🏠 กลับหน้าหลัก open-dhamma-texts](https://open-dhamma-texts.github.io/)
