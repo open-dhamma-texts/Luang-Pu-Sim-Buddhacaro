@@ -20,3 +20,4 @@
 ---
 
 [🏠 กลับหน้าหลัก open-dhamma-texts](https://open-dhamma-texts.github.io/)
+ 
