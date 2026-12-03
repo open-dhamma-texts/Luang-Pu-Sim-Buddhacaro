@@ -29,6 +29,19 @@ jobs:
           gem install github-pages
           jekyll build --destination _site
 
+      - name: Wrap HTML for Pagefind
+        run: |
+          python3 -c '
+          import glob, os
+          for path in glob.glob("_site/**/*.html", recursive=True):
+              with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                  content = f.read()
+              if "<html" not in content.lower():
+                  wrapped = f"<!DOCTYPE html><html lang=\"th\"><head><meta charset=\"utf-8\"><title>{os.path.basename(path)}</title></head><body>{content}</body></html>"
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(wrapped)
+          '
+
       - name: Run Pagefind
         run: npx -y pagefind --site _site
 
