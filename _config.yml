@@ -1,6 +1,1 @@
-markdown: kramdown
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: null
+theme: jekyll-theme-primer
