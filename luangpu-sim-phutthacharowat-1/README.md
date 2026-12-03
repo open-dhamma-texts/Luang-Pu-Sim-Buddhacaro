@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./Cover2.jpg" alt="ปกหนังสือพุทธาจาโรวาท (๑)" width="360" />
+  <img src="./Images/Cover2.jpg" alt="ปกหนังสือพุทธาจาโรวาท (๑)" width="360" />
 </p>
 
 # พุทฺธาจาโรวาท (๑)
