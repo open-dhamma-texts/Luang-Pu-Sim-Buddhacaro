@@ -1,3 +1,9 @@
+text
+---
+layout: default
+title: พุทฺธาจาโรวาท (๑) - หลวงปู่สิม พุทฺธาจาโร
+---
+
 <p align="center">
   <img src="./Images/Cover2.jpg" alt="ปกหนังสือพุทธาจาโรวาท (๑)" width="220" />
 </p>
@@ -18,5 +24,3 @@
 
 ## สงวนลิขสิทธิ์
 (พิมพ์เผยแพร่เป็นธรรมทาน)
-
-[🏠 กลับหน้าหลัก open-dhamma-texts](https://open-dhamma-texts.github.io/)
