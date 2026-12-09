@@ -42,7 +42,7 @@
       padding-left: 1em;
       margin-left: 0;
     }
-    .theme-toggle {
+    .theme-toggle, .download-btn {
       padding: 6px 14px;
       font-size: 14px;
       cursor: pointer;
@@ -52,6 +52,7 @@
       color: #141210;
       font-family: 'Sarabun', sans-serif;
       font-weight: 600;
+      display: inline-block;
     }
 
     /* --- โหมดมืด (#1c1b18) --- */
@@ -66,7 +67,7 @@
       color: #c7bfb0;
       border-left-color: #6e6759;
     }
-    body.dark-mode .theme-toggle {
+    body.dark-mode .theme-toggle, body.dark-mode .download-btn {
       border-color: #3d3932;
       background-color: #262420;
       color: #e2dac9;
@@ -125,6 +126,19 @@
       <div id="search-status" class="search-status"></div>
       <div id="search-results"></div>
     </div>
+
+    <!-- ปุ่มดาวน์โหลดไฟล์ .md ประจำหน้า (แสดงเฉพาะหน้าเนื้อหา ไม่แสดงหน้าสารบัญ) -->
+    {% if page.name != "index.md" and page.name != "README.md" %}
+      <div style="text-align: right; margin-bottom: 1em;">
+        <a href="https://githubusercontent.com{{ page.path }}" 
+           download="{{ page.name }}" 
+           target="_blank"
+           class="download-btn"
+           style="font-size: 0.85em; padding: 4px 12px; text-decoration: none;">
+          📥 ดาวน์โหลดไฟล์ต้นฉบับ (.md)
+        </a>
+      </div>
+    {% endif %}
 
     <main>
       {{ content }}
@@ -247,17 +261,9 @@
         div.className = 'search-result-item';
         let subHtml = m.subs.map(s => {
           const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(s.heading)}` : m.url;
-          return `
-            <div class="search-sub-item">
-              ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
-              <div class="search-excerpt">${highlight(s.snippet, q)}</div>
-            </div>
-          `;
-        }).join('');
-        div.innerHTML = `<a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml}`;
-        searchResults.appendChild(div);
-      });
-    });
-  </script>
-</body>
-</html>
+return <div class="search-sub-item"> ${s.heading ?↳ ${highlight(s.heading, q)}: ''} <div class="search-excerpt">${highlight(s.snippet, q)}</div> </div>;
+}).join('');
+div.innerHTML = <a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml};
+searchResults.appendChild(div);
+});
+});
