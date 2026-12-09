@@ -1,6 +1,5 @@
 theme: jekyll-theme-primer
 title: หลวงปู่สิม พุทฺธาจาโร
-repository: open-dhamma-texts/Luang-Pu-Sim-Buddhacaro
 defaults:
   - scope:
       path: ""
