@@ -124,7 +124,7 @@
 
     {% if page.name != "index.md" and page.name != "README.md" %}
       <div style="text-align: right; margin-bottom: 1em;">
-        <a href="https://githubusercontent.com{{ page.path }}" 
+        <a href="{{ site.github.repository_url }}/raw/main/{{ page.path }}"
            download="{{ page.name }}" 
            target="_blank"
            class="download-btn"
