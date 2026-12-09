@@ -1,7 +1,0 @@
-theme: jekyll-theme-primer
-title: หลวงปู่สิม พุทฺธาจาโร
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
