@@ -58,7 +58,7 @@
     
     <!-- ช่องค้นหาตรงคำเป๊ะ -->
     <div class="custom-search-box">
-      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม... (เช่น อาโปกสิณ)">
+      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาพระธรรมเทศนา, หัวข้อธรรม... (เช่น ลมหายใจ, กายคตาสติ)">
       <div id="search-status" class="search-status"></div>
       <div id="search-results"></div>
     </div>
@@ -181,7 +181,7 @@
       });
 
       matches.sort((a, b) => b.score - a.score);
-      searchStatus.textContent = matches.length ? `พบ ${matches.length} ปริจเฉทสำหรับคำว่า "${q}"` : `ไม่พบคำว่า "${q}" ในคัมภีร์`;
+      searchStatus.textContent = matches.length ? `พบ ${matches.length} แห่งสำหรับคำว่า "${q}"` : `ไม่พบคำว่า "${q}" ในคลังคำสอน`;
 
       matches.forEach(m => {
         const div = document.createElement('div');
