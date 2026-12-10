@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
     body {
@@ -85,7 +82,7 @@
       padding: 16px 0; border-bottom: 1px solid #bfb8a6;
     }
     body.dark-mode .search-result-item { border-bottom-color: #33302b; }
-        .search-result-chapter {
+    .search-result-chapter {
       font-size: 1.2em; font-weight: bold; display: block; margin-bottom: 6px;
     }
     .book-badge {
@@ -130,7 +127,7 @@
 
     {% if page.name != "index.md" and page.name != "README.md" %}
       <div style="text-align: right; margin-bottom: 1em;">
-        <a href="{{ site.github.repository_url }}/raw/main/{{ page.path }}"
+        <a href="{{ site.github.repository_url }}/raw/main/{{ page.path }}" 
            download="{{ page.name }}" 
            target="_blank"
            class="download-btn"
@@ -145,6 +142,23 @@
     </main>
   </div>
   <script>
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap';
+    document.head.appendChild(fontLink);
+
+    const SUB_BOOKS = {
+      "luangpu-sim-phutthacharowat-1": "พุทฺธาจาโรวาท (๑)",
+      "bua-si-namngoen": "บัวสีน้ำเงิน"
+    };
+
+    function getBookTitle(url) {
+      for (const [folder, title] of Object.entries(SUB_BOOKS)) {
+        if (url.includes(folder)) return title;
+      }
+      return "รวมพระธรรมเทศนา";
+    }
+
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
@@ -157,12 +171,17 @@
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
     });
 
+    function toSlug(text) {
+      return text.trim().replace(/[().,:;'"?!“”‘’]/g, '').replace(/\s+/g, '-');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      const targetHeading = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-      if (targetHeading) {
+      const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (rawHash) {
+        const targetSlug = toSlug(rawHash);
         const headings = document.querySelectorAll('main h1, main h2, main h3, main h4');
         for (const h of headings) {
-          if (h.textContent.trim() === targetHeading || h.id === targetHeading) {
+          if (h.id === rawHash || h.id === targetSlug || toSlug(h.textContent) === targetSlug) {
             h.scrollIntoView({ behavior: 'smooth', block: 'center' });
             h.classList.add('jump-highlight');
             break;
@@ -170,18 +189,6 @@
         }
       }
     });
-       // จับคู่ชื่อโฟลเดอร์กับชื่อหนังสือ (เพิ่มเล่มใหม่ในอนาคตได้ที่ตรงนี้)
-    const SUB_BOOKS = {
-      "luangpu-sim-phutthacharowat-1": "พุทฺธาจาโรวาท (๑)",
-      "bua-see-nam-ngern": "บัวสีน้ำเงิน"
-    };
-
-    function getBookTitle(url) {
-      for (const [folder, title] of Object.entries(SUB_BOOKS)) {
-        if (url.includes(folder)) return title;
-      }
-      return "รวมพระธรรมเทศนา";
-    }
 
     let searchIndex = [];
     const searchInput = document.getElementById('search-input');
@@ -239,15 +246,14 @@
       return (start > 0 ? '...' : '') + fullText.slice(start, end) + (end < fullText.length ? '...' : '');
     }
 
-       searchInput.addEventListener('input', () => {
+    searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim();
       searchResults.innerHTML = '';
       if (!q) { searchStatus.textContent = ''; return; }
 
-      // เช็กว่าตอนนี้กำลังเปิดอ่านหนังสือเล่มไหนอยู่จาก URL ปัจจุบัน
       const currentBook = getBookTitle(window.location.pathname);
-
       const matches = [];
+
       searchIndex.forEach(doc => {
         let score = 0;
         const matchedSubs = [];
@@ -268,7 +274,6 @@
         });
 
         if (score > 0) {
-          // บวกคะแนนพิเศษ +1000 ให้หนังสือเล่มที่กำลังเปิดอ่านอยู่เด้งขึ้นบนสุด
           if (currentBook !== "รวมพระธรรมเทศนา" && doc.bookTitle === currentBook) {
             score += 1000;
           }
@@ -283,7 +288,7 @@
         const div = document.createElement('div');
         div.className = 'search-result-item';
         let subHtml = m.subs.map(s => {
-          const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(s.heading)}` : m.url;
+          const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(toSlug(s.heading))}` : m.url;
           const showSubHeading = s.heading && s.heading !== m.chapterTitle;
           return `
             <div class="search-sub-item">
