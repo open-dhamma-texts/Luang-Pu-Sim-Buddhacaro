@@ -29,7 +29,6 @@ title: พุทฺธาจาโรวาท (๑) - หลวงปู่ส�
 <ul>
   <li>📥 <a href="#" id="zip-download-btn"><b>ดาวน์โหลดหนังสือ พุทฺธาจาโรวาท (๑) ทั้งเล่ม (.zip)</b></a></li>
 </ul>
-
 <script>
   document.getElementById('zip-download-btn').addEventListener('click', function(e) {
     e.preventDefault();
