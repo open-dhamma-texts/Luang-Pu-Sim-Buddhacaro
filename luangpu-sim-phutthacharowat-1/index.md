@@ -26,16 +26,6 @@ title: พุทฺธาจาโรวาท (๑) - หลวงปู่ส�
 
 ## ดาวน์โหลดไฟล์ต้นฉบับ (Markdown)
 
-<ul>
-  <li>📥 <a href="#" id="zip-download-btn"><b>ดาวน์โหลดหนังสือ พุทฺธาจาโรวาท (๑) ทั้งเล่ม (.zip)</b></a></li>
-</ul>
-<script>
-  document.getElementById('zip-download-btn').addEventListener('click', function(e) {
-    e.preventDefault();
-    const host = 'https://minhaskamal' + '.github.io/DownGit/#/home?url=';
-    const repo = 'https://github.com';
-    window.open(host + repo, '_blank');
-  });
-</script>
+* 📥 **[ดาวน์โหลดรวมคำสอนหลวงปู่สิมทั้งคลัง (.zip)]({{ site.github.repository_url }}/archive/refs/heads/main.zip)**
 
-> **หมายเหตุ:** ไฟล์ต้นฉบับทั้งหมดเป็นนามสกุล `.md` (Markdown) สามารถเปิดอ่านด้วยโปรแกรม **Notepad** บนคอมพิวเตอร์ได้ทันที หรือนำไปอัปโหลดเข้าสู่ **AI** (เช่น ChatGPT, Gemini, Claude) เพื่อให้ช่วยสรุปใจความสำคัญ แปลศัพท์บาลี และถาม-ตอบข้อธรรมะจากเนื้อหาในไฟล์ได้โดยตรง
+> **หมายเหตุ:** ไฟล์ข้างในจะถูกจัดแยกเป็นโฟลเดอร์ตามรายชื่อหนังสือแต่ละเล่ม เป็นนามสกุล `.md` (Markdown) สามารถเปิดอ่านด้วยโปรแกรม **Notepad** บนคอมพิวเตอร์ได้ทันที หรือนำไปอัปโหลดเข้าสู่ **AI** (เช่น ChatGPT, Gemini, Claude) เพื่อให้ช่วยสรุปใจความสำคัญและถาม-ตอบข้อธรรมะจากเนื้อหาในไฟล์ได้โดยตรง
