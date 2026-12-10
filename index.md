@@ -11,8 +11,8 @@ title: รวมพระธรรมเทศนา หลวงปู่สิ
 
 ## รายชื่อหนังสือ
 
-1. **[พุทฺธาจาโรวาท (๑)](./luangpu-sim-phutthacharowat-1/)**
-2. **[บัวสีน้ำเงิน](./bua-see-nam-ngern/)**
+1. **[บัวสีน้ำเงิน](./bua-see-nam-ngern/)**
+2. **[พุทฺธาจาโรวาท (๑)](./luangpu-sim-phutthacharowat-1/)**
 
 ## ดาวน์โหลดไฟล์ต้นฉบับ (Markdown)
 
