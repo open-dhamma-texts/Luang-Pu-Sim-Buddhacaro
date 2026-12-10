@@ -85,9 +85,15 @@
       padding: 16px 0; border-bottom: 1px solid #bfb8a6;
     }
     body.dark-mode .search-result-item { border-bottom-color: #33302b; }
-    .search-result-chapter {
+        .search-result-chapter {
       font-size: 1.2em; font-weight: bold; display: block; margin-bottom: 6px;
     }
+    .book-badge {
+      display: inline-block; font-size: 0.78em; padding: 2px 8px;
+      border-radius: 4px; background-color: #cfc9b8; color: #141210;
+      margin-bottom: 4px; font-weight: bold;
+    }
+    body.dark-mode .book-badge { background-color: #33302b; color: #e0a958; }
     .search-sub-item { margin-left: 16px; margin-top: 8px; }
     .search-sub-title { font-weight: bold; font-size: 0.95em; display: block; }
     .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
@@ -164,6 +170,18 @@
         }
       }
     });
+       // จับคู่ชื่อโฟลเดอร์กับชื่อหนังสือ (เพิ่มเล่มใหม่ในอนาคตได้ที่ตรงนี้)
+    const SUB_BOOKS = {
+      "luangpu-sim-phutthacharowat-1": "พุทฺธาจาโรวาท (๑)",
+      "bua-si-namngoen": "บัวสีน้ำเงิน"
+    };
+
+    function getBookTitle(url) {
+      for (const [folder, title] of Object.entries(SUB_BOOKS)) {
+        if (url.includes(folder)) return title;
+      }
+      return "รวมพระธรรมเทศนา";
+    }
 
     let searchIndex = [];
     const searchInput = document.getElementById('search-input');
@@ -173,37 +191,39 @@
     fetch("{{ '/search.json' | relative_url }}")
       .then(res => res.json())
       .then(data => {
-        searchIndex = data.map(item => {
-          const lines = item.content.split('\n');
-          let chapterTitle = item.name.replace('.md', '');
-          const sections = [];
-          let currentSec = { heading: '', text: [] };
+        searchIndex = data
+          .filter(item => item.name !== 'index.md' && item.name !== 'README.md')
+          .map(item => {
+            const lines = item.content.split('\n');
+            let chapterTitle = item.name.replace('.md', '');
+            const sections = [];
+            let currentSec = { heading: '', text: [] };
 
-          lines.forEach(line => {
-            const trimmed = line.trim();
-            if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
+            lines.forEach(line => {
+              const trimmed = line.trim();
+              if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
 
-            const h1 = trimmed.match(/^#\s+(.+)/);
-            const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
-            if (h1) {
-              chapterTitle = h1[1].trim();
-            } else if (hSub) {
-              if (chapterTitle === item.name.replace('.md', '')) {
-                chapterTitle = hSub[1].trim();
+              const h1 = trimmed.match(/^#\s+(.+)/);
+              const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
+              if (h1) {
+                chapterTitle = h1[1].trim();
+              } else if (hSub) {
+                if (chapterTitle === item.name.replace('.md', '')) {
+                  chapterTitle = hSub[1].trim();
+                }
+                if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+                currentSec = { heading: hSub[1].trim(), text: [] };
+              } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
+                const cleanText = trimmed
+                  .replace(/\[\^[^\]]+\]/g, '')
+                  .replace(/[*_`>]/g, '')
+                  .trim();
+                if (cleanText) currentSec.text.push(cleanText);
               }
-              if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-              currentSec = { heading: hSub[1].trim(), text: [] };
-            } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
-              const cleanText = trimmed
-                .replace(/\[\^[^\]]+\]/g, '')
-                .replace(/[*_`>]/g, '')
-                .trim();
-              if (cleanText) currentSec.text.push(cleanText);
-            }
+            });
+            if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+            return { bookTitle: getBookTitle(item.url), url: item.url, chapterTitle, sections };
           });
-          if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-          return { url: item.url, chapterTitle, sections };
-        });
       });
 
     function highlight(text, query) {
@@ -245,7 +265,7 @@
         });
 
         if (score > 0) {
-          matches.push({ url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
+          matches.push({ bookTitle: doc.bookTitle, url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
         }
       });
 
@@ -257,14 +277,19 @@
         div.className = 'search-result-item';
         let subHtml = m.subs.map(s => {
           const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(s.heading)}` : m.url;
+          const showSubHeading = s.heading && s.heading !== m.chapterTitle;
           return `
             <div class="search-sub-item">
-              ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
+              ${showSubHeading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
               <div class="search-excerpt">${highlight(s.snippet, q)}</div>
             </div>
           `;
         }).join('');
-        div.innerHTML = `<a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml}`;
+        div.innerHTML = `
+          <span class="book-badge">${m.bookTitle}</span>
+          <a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>
+          ${subHtml}
+        `;
         searchResults.appendChild(div);
       });
     });
