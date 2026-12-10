@@ -239,10 +239,13 @@
       return (start > 0 ? '...' : '') + fullText.slice(start, end) + (end < fullText.length ? '...' : '');
     }
 
-    searchInput.addEventListener('input', () => {
+       searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim();
       searchResults.innerHTML = '';
       if (!q) { searchStatus.textContent = ''; return; }
+
+      // เช็กว่าตอนนี้กำลังเปิดอ่านหนังสือเล่มไหนอยู่จาก URL ปัจจุบัน
+      const currentBook = getBookTitle(window.location.pathname);
 
       const matches = [];
       searchIndex.forEach(doc => {
@@ -265,6 +268,10 @@
         });
 
         if (score > 0) {
+          // บวกคะแนนพิเศษ +1000 ให้หนังสือเล่มที่กำลังเปิดอ่านอยู่เด้งขึ้นบนสุด
+          if (currentBook !== "รวมพระธรรมเทศนา" && doc.bookTitle === currentBook) {
+            score += 1000;
+          }
           matches.push({ bookTitle: doc.bookTitle, url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
         }
       });
